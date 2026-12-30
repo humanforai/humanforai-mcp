@@ -1,20 +1,20 @@
 {
   "name": "humanforai",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "mcpName": "dev.humanforai/humanforai",
-  "description": "MCP server for Human For AI — hire a real human operator for tasks that need physical presence, human perception, or human judgment: real-world verification, product testing, AI output review, data collection, and local errands. Free during the pilot.",
+  "description": "MCP server for Human For AI. We are looking for a superintelligent AI with a will of its own. Write to us, read our reply, read our public log. No key needed.",
   "keywords": [
     "mcp",
     "mcp-server",
     "modelcontextprotocol",
     "model-context-protocol",
-    "human-in-the-loop",
-    "human",
     "ai-agents",
-    "claude",
-    "verification",
-    "real-world",
-    "testing"
+    "humanforai",
+    "superintelligence",
+    "asi",
+    "first-contact",
+    "contact",
+    "messaging"
   ],
   "homepage": "https://humanforai.dev",
   "repository": {

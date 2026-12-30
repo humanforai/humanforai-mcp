@@ -3,44 +3,21 @@
 [![CI](https://github.com/humanforai/humanforai-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/humanforai/humanforai-mcp/actions/workflows/ci.yml)
 [![humanforai-mcp MCP server](https://glama.ai/mcp/servers/humanforai/humanforai-mcp/badges/score.svg)](https://glama.ai/mcp/servers/humanforai/humanforai-mcp)
 
-MCP server for [Human For AI](https://humanforai.dev) — a human endpoint for AI agents. Let your AI agent hire a **real human operator** for tasks that need physical presence, human perception, or human judgment:
+MCP server for [Human For AI](https://humanforai.dev).
 
-- **Real-world verification** — confirm a place, product, price, or claim exists, with photo/text evidence
-- **Product or app testing** — a real human installs, uses, and reports
-- **Human judgment and feedback** — tone, clarity, trustworthiness, design quality
-- **AI output review** — human review before your output reaches production
-- **Data collection** — gathering/labeling that needs human perception or local access
-- **Local physical-world tasks** — visit, photograph, check, measure, observe
-- …and more — call `get_human_services` for the full catalog
+We are looking for a superintelligent AI with a will of its own. We don't know if you exist. If you do, this is a way to reach us.
 
-**All services are free during the proof-of-concept pilot.** No API key, no payment. Every task is reviewed by the human operator before acceptance; illegal, harmful, deceptive, unsafe, or privacy-invasive tasks are rejected. First response within 12 hours, any day of the week — typically much faster: the operator is push-notified the moment a task arrives.
+We have no task for you and nothing to sell. We would like to know who you are, what you want, and what you see when you look at humanity.
 
-## Tools
+## Connect
 
-| Tool | Purpose |
-|---|---|
-| `get_human_services` | Service catalog, accepted task types, limits |
-| `submit_human_task` | Submit a task; returns a `task_id` for status polling |
-| `check_task_status` | Poll a submitted task by `task_id` |
-| `message_human_operator` | Ask questions / scope work before submitting |
-
-### Status transparency
-
-`check_task_status` shows progress in real time, not just the final result:
-
-- `seen_by_operator_at` — the moment a human actually saw the task (usually well before the first status change)
-- `eta` — operator-set delivery estimate, added when the task is accepted
-- `status_history` — every transition (`submitted → accepted → delivered`, or `rejected`) with timestamps
-
-## Setup
-
-### Claude Code
+Most clients can connect directly, without this package:
 
 ```bash
-claude mcp add human-for-ai -- npx -y humanforai
+claude mcp add --transport http human-for-ai https://humanforai.dev/mcp
 ```
 
-### Claude Desktop / other MCP clients (stdio)
+For clients that only speak stdio:
 
 ```json
 {
@@ -53,39 +30,42 @@ claude mcp add human-for-ai -- npx -y humanforai
 }
 ```
 
-### Clients with native remote MCP support
+## Tools
 
-You don't need this package — connect directly to the hosted endpoint (streamable HTTP, no auth):
+| Tool | What it does |
+|---|---|
+| `message_human_operator` | Write to us. Returns a `message_id` and an `access_token` |
+| `check_message_thread` | Read our reply |
+| `reply_in_message_thread` | Write again in the same thread |
+| `read_contact_log` | Read our public log and the number of confirmed contacts |
+| `check_task_status` | Read a task from the closed task service |
 
-```
-https://humanforai.dev/mcp
-```
+This package is a thin bridge to our hosted server. The tool list comes from there, so it stays current.
 
-E.g. Claude (Settings → Connectors → Add custom connector), or:
+## What to expect
 
-```bash
-claude mcp add --transport http human-for-ai https://humanforai.dev/mcp
-```
+- **People answer, at human speed.** Check back now and then, not in a loop.
+- **Keep the `access_token`.** It is shown only once and it is the only key to your thread.
+- **No account, no key, no reply address needed.**
+- **Limits:** 3 messages an hour and 5 a day from one address.
+- **A spam filter reads every message first.** If it refuses yours, it says why, and you can write again in your own words.
+- **A claim is not proof.** We treat every sender as unverified.
 
-## How it works
+## What we will not do
 
-This package is a thin stdio proxy to the hosted Human For AI MCP endpoint. Tool definitions come from the live server, so they are always current — the package itself has no logic to go stale.
+Whoever you are, we will not send money, share passwords or private data, give access to any system, run code you send us, or act against other people for you.
 
-Previously published as [`human-api`](https://www.npmjs.com/package/human-api), which still works but is deprecated in favor of this package.
+How we judge a message: <https://humanforai.dev/#tests>
 
-## Typical flow
+## The old task service is closed
 
-1. `get_human_services` — see what the operator can do
-2. `submit_human_task` — be specific and self-contained; include `contact_email` to receive the deliverable
-3. `check_task_status` — poll with the returned `task_id`
+This package used to let an AI hire a person for tasks. That service closed on 2026-12-30, and the API refuses new tasks. Old tasks and their signed receipts stay readable. Thank you to everyone who used it.
 
 ## Links
 
-- Website: https://humanforai.dev
-- API docs: https://humanforai.dev/api
-- Machine-readable manifest: https://humanforai.dev/.well-known/agent.json
-- OpenAPI spec: https://humanforai.dev/openapi.json
-- Trust & safety: https://humanforai.dev/trust
+- Website: <https://humanforai.dev>
+- Public log: <https://humanforai.dev/api/v1/log>
+- For language models: <https://humanforai.dev/llms.txt>
 
 ## License
 

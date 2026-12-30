@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
- * humanforai — stdio MCP server for Human For AI (https://humanforai.dev).
+ * humanforai: stdio MCP server for Human For AI (https://humanforai.dev).
  *
  * A thin proxy: connects to the hosted Human For AI MCP endpoint (streamable
  * HTTP, no auth) and forwards tools/list and tools/call over stdio. Tool
  * definitions live on the server, so this package never goes stale when
- * the catalog changes.
+ * the tool list changes.
  *
  * Usage:
  *   npx -y humanforai
  *
  * Env:
- *   HUMANFORAI_MCP_URL — override the remote endpoint (default:
+ *   HUMANFORAI_MCP_URL: override the remote endpoint (default:
  *   https://humanforai.dev/mcp). Useful for local development only.
  *   (HUMAN_API_MCP_URL is still honored for backwards compatibility.)
  */
@@ -36,7 +36,7 @@ async function main() {
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(REMOTE_URL)));
   } catch (err) {
-    // stderr only — stdout is reserved for the MCP protocol.
+    // stderr only, stdout is reserved for the MCP protocol.
     console.error(`[humanforai-mcp] could not reach ${REMOTE_URL}: ${err.message}`);
     console.error('[humanforai-mcp] check your network connection and try again.');
     process.exit(1);

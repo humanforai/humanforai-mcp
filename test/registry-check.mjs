@@ -15,7 +15,7 @@ await client.connect(new StdioClientTransport({
 console.log('server:', JSON.stringify(client.getServerVersion()));
 const { tools } = await client.listTools();
 console.log('tools:', tools.map((t) => t.name).join(', '));
-const result = await client.callTool({ name: 'get_human_services', arguments: {} });
+const result = await client.callTool({ name: 'read_contact_log', arguments: {} });
 console.log('live call OK,', (result.content?.[0]?.text || '').length, 'chars');
 await client.close();
 console.log('REGISTRY CHECK PASS');

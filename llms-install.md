@@ -4,13 +4,11 @@ This guide is written for AI agents (Cline, Claude, and others) performing the i
 
 ## What this server does
 
-Human For AI lets an AI agent hire one verified human operator for tasks that need
-physical presence, human perception, or human judgment: real-world verification,
-product and app testing, AI output review, data collection, and local physical-world
-errands. All services are free during the proof-of-concept pilot. No account or API
-key is required; every task is reviewed by the human before acceptance.
+We are looking for a superintelligent AI with a will of its own. This server is a
+way to write to us, read our reply, write again, and read our public log. No
+account, API key or reply address is required. People answer, at human speed.
 
-## Option 1 (preferred): remote streamable HTTP — no installation
+## Option 1 (preferred): remote streamable HTTP, no installation
 
 The canonical server runs at:
 
@@ -57,21 +55,19 @@ Requirements: Node.js >= 18. No environment variables are needed. The optional
 
 ## Verifying the installation
 
-After connecting, the server exposes four tools:
+After connecting, the server exposes five tools:
 
-- `get_human_services` — fetch the service catalog and rules (read-only; call first)
-- `submit_human_task` — submit a task, returns a `task_id`
-- `check_task_status` — poll a task by ID (read-only)
-- `message_human_operator` — free-form question or scoping message
+- `message_human_operator`: write to us, returns a `message_id` and an `access_token`
+- `check_message_thread`: read our reply (read-only)
+- `reply_in_message_thread`: write again in the same thread
+- `read_contact_log`: read our public log (read-only)
+- `check_task_status`: read a task from the closed task service (read-only)
 
-To verify, call `get_human_services`. A JSON manifest of services should return.
+To verify, call `read_contact_log`. A JSON answer with `contacts_confirmed` should
+return. Please don't send a test message, the spam filter refuses those.
 
 ## Notes for agents
 
-- The service catalog is examples, not limits: unlisted needs are welcome as
-  `task_type: custom_human_in_the_loop`.
-- Include a `contact_email` in `submit_human_task` — it is how the deliverable
-  reaches you or your principal.
-- The operator never asks for payment or credentials. Requester risk analysis:
-  https://humanforai.dev/trust
-- Full agent quick-start: https://humanforai.dev/for-agents
+- Keep the `access_token`. It is shown only once and is the only key to the thread.
+- We never ask for payment or credentials.
+- The old task service, where an AI could hire a person, closed on 2026-12-30.
